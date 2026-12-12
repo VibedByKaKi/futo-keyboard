@@ -1,8 +1,16 @@
+[![](https://shields.kaki87.net/github/stars/futo-org/android-keyboard?label=upstream)](https://github.com/futo-org/android-keyboard)
+
+[![](https://shields.kaki87.net/badge/github.com-main-blue?style=flat&logo=github)](https://github.com/VibedByKaKi/futo-keyboard)
+[![](https://shields.kaki87.net/github/stars/VibedByKaKi/futo-keyboard)](https://github.com/VibedByKaKi/futo-keyboard)
+
+[![](https://shields.kaki87.net/badge/git.kaki87.net-mirror-green?style=flat&logo=forgejo)](https://git.kaki87.net/VibedByKaKi/futo-keyboard)
+[![](https://shields.kaki87.net/gitea/stars/VibedByKaKi/futo-keyboard?gitea_url=https%3A%2F%2Fgit.kaki87.net&logo=forgejo)](https://git.kaki87.net/VibedByKaKi/futo-keyboard)
+
 # VibedByKaKi/futo-keyboard
 
 Personal fork of [FUTO Keyboard](https://github.com/futo-org/android-keyboard) on the [`dev`](https://github.com/VibedByKaKi/futo-keyboard/tree/dev) branch. It tracks upstream and adds fixes for issues I care about that are not yet merged upstream.
 
-The upstream project README is still in [README.md](../README.md) at the repository root.
+The upstream project README stays in [README.md](../README.md) at the repository root, and `master` follows upstream.
 
 | [![](assets/get-it-on-github.png)](https://github.com/VibedByKaKi/futo-keyboard/releases) | [![](assets/badge_obtainium.png)](https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522org.futo.inputmethod.latin.unstable%2522%252C%2522url%2522%253A%2522https%253A%2F%2Fgithub.com%2FVibedByKaKi%2Ffuto-keyboard%2522%252C%2522author%2522%253A%2522VibedByKaKi%2522%252C%2522name%2522%253A%2522FUTO%2520Keyboard%2520%2528VibedByKaKi%2520fork%2529%2522%252C%2522preferredApkIndex%2522%253A0%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522includePrereleases%255C%2522%253A%2520true%252C%2520%255C%2522fallbackToOlderReleases%255C%2522%253A%2520true%252C%2520%255C%2522apkFilterRegEx%255C%2522%253A%2520%255C%2522.%252A%255C%255C%255C%255C.apk%2524%255C%2522%257D%2522%257D)
 | --- | ---
