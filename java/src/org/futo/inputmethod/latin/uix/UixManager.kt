@@ -517,8 +517,14 @@ class UixActionKeyboardManager(val uixManager: UixManager, val latinIME: LatinIM
     }
 
     override fun pasteFromClipboard() {
+        uixManager.rememberPaste()
         sendKeyEvent(KeyEvent.KEYCODE_V, KeyEvent.META_CTRL_ON)
         uixManager.dismissQuickClips()
+    }
+
+    override fun undo() {
+        if(uixManager.undoLastPaste()) return
+        sendKeyEvent(KeyEvent.KEYCODE_Z, KeyEvent.META_CTRL_ON)
     }
 
     override fun getSizingCalculator(): KeyboardSizingCalculator =
@@ -552,6 +558,39 @@ class UixManager(private val latinIME: LatinIME) {
 
     internal val composeView: ComposeView?
         get() = latinIME.composeView
+
+    private var lastPaste: String? = null
+    private var lastPasteCursor = -1
+
+    /** Remembers the clipboard text so undo can remove exactly that text if nothing else happens. */
+    fun rememberPaste() {
+        val clipboard = latinIME.getSystemService(Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+        lastPaste = clipboard?.primaryClip?.takeIf { it.itemCount > 0 }
+            ?.getItemAt(0)?.coerceToText(latinIME)?.toString()?.takeIf { it.isNotEmpty() }
+        lastPasteCursor = -1
+    }
+
+    /** Any selection change other than the one caused by the paste ends the "last action was paste" state. */
+    fun onSelectionUpdated(newSelStart: Int, newSelEnd: Int) {
+        if(lastPaste == null) return
+        if(lastPasteCursor == -1 && newSelStart == newSelEnd) {
+            lastPasteCursor = newSelEnd
+        } else if(newSelStart != lastPasteCursor || newSelEnd != lastPasteCursor) {
+            lastPaste = null
+        }
+    }
+
+    /** Deletes the pasted text if the last action was a paste. Returns false if it was not. */
+    fun undoLastPaste(): Boolean {
+        val pasted = lastPaste ?: return false
+        lastPaste = null
+        if(lastPasteCursor == -1) return false
+        val ic = latinIME.currentInputConnection ?: return false
+        val before = ic.getTextBeforeCursor(pasted.length, 0)?.toString()
+        if(before != pasted) return false
+        ic.deleteSurroundingText(pasted.length, 0)
+        return true
+    }
 
     private val suggestionStripListener = object : SuggestionStripViewListener {
         override fun showImportantNoticeContents() {

@@ -680,6 +680,8 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
             candidatesEnd
         )
 
+        uixManager.onSelectionUpdated(newSelStart, newSelEnd)
+
         latinIMELegacy.onUpdateSelection(
             oldSelStart,
             oldSelEnd,
