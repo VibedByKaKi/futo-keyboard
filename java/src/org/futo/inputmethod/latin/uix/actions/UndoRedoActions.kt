@@ -8,7 +8,7 @@ val UndoAction = Action(
     icon = R.drawable.undo,
     name = R.string.action_undo_title,
     simplePressImpl = { manager, _ ->
-        manager.sendKeyEvent(KeyEvent.KEYCODE_Z, KeyEvent.META_CTRL_ON)
+        manager.undo()
     },
     windowImpl = null,
 )
